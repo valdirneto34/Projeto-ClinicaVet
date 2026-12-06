@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animais | Clínica Vet</title>
+    <meta name="theme-color" content="#2f5d9e">
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@700&display=swap">
+    <link rel="stylesheet" href="css/estilo.css">
+    <script type="module" src="js/animais.js"></script>
+</head>
+
+<body data-secao="animais" data-aguardando>
+    <div class="pagina">
+        <header class="topo">
+            <a class="marca" href="tutores.html">Clínica Vet</a>
+            <div class="usuario" id="area-usuario" hidden>
+                <span class="usuario__nome" id="nome-usuario"></span>
+                <a class="usuario__link" href="perfil.html">Meu perfil</a>
+                <button type="button" class="botao botao--secundario botao--pequeno" id="botao-sair">Sair</button>
+            </div>
+        </header>
+
+        <nav class="abas" aria-label="Seções do sistema">
+            <a class="aba aba--tutores" href="tutores.html">Tutores</a>
+            <a class="aba aba--animais" href="animais.html" aria-current="page">Animais</a>
+            <a class="aba aba--consultas" href="consultas.html">Consultas</a>
+        </nav>
+
+        <main class="pasta">
+            <div class="pasta__cabecalho">
+                <div>
+                    <h1>Animais</h1>
+                    <p class="descricao">Pacientes da clínica e seus tutores.</p>
+                </div>
+                <button type="button" class="botao botao--primario" id="botao-novo">Cadastrar animal</button>
+            </div>
+
+            <form class="filtros" id="form-filtros" role="search">
+                <label class="campo campo--busca">
+                    <span>Buscar</span>
+                    <input type="search" id="busca" placeholder="Nome do animal ou do tutor" autocomplete="off">
+                </label>
+                <label class="campo">
+                    <span>Espécie</span>
+                    <select id="filtro-especie">
+                        <option value="">Todas</option>
+                        <option>Cachorro</option>
+                        <option>Gato</option>
+                        <option>Ave</option>
+                        <option>Roedor</option>
+                        <option>Réptil</option>
+                        <option>Outro</option>
+                    </select>
+                </label>
+                <label class="opcao">
+                    <input type="checkbox" id="mostrar-inativos">
+                    Mostrar inativos e falecidos
+                </label>
+            </form>
+
+            <p class="aviso" id="aviso" role="status" hidden></p>
+
+            <div class="tabela-rolagem">
+                <table class="tabela">
+                    <thead>
+                        <tr>
+                            <th scope="col">Animal</th>
+                            <th scope="col">Tutor</th>
+                            <th scope="col">Sexo</th>
+                            <th scope="col">Idade</th>
+                            <th scope="col" class="num">Peso</th>
+                            <th scope="col" class="num">Consultas</th>
+                            <th scope="col"><span class="sr-only">Ações</span></th>
+                        </tr>
+                    </thead>
+                    <tbody id="lista-animais"></tbody>
+                </table>
+            </div>
+
+            <p class="vazio" id="vazio" hidden>Nenhum animal encontrado. Confira a busca ou cadastre um novo animal.</p>
+        </main>
+    </div>
+
+    <template id="modelo-linha">
+        <tr>
+            <td class="quebra">
+                <span class="destaque" data-campo="nome"></span>
+                <span class="situacao" data-campo="situacao" hidden></span>
+                <span class="secundario" data-campo="especie"></span>
+            </td>
+            <td data-campo="tutor"></td>
+            <td data-campo="sexo"></td>
+            <td data-campo="idade"></td>
+            <td class="num" data-campo="peso"></td>
+            <td class="num"><a class="link-numero" data-campo="consultas"></a></td>
+            <td class="acoes">
+                <button type="button" class="botao botao--texto" data-acao="editar">Editar</button>
+                <button type="button" class="botao botao--texto botao--perigo" data-acao="excluir">Excluir</button>
+            </td>
+        </tr>
+    </template>
+
+    <dialog class="janela" id="janela-animal" aria-labelledby="titulo-janela">
+        <form class="formulario" id="form-animal" novalidate>
+            <h2 id="titulo-janela">Cadastrar animal</h2>
+
+            <label class="campo campo--largo">
+                <span>Tutor</span>
+                <select name="tutor_id" required></select>
+            </label>
+
+            <label class="campo">
+                <span>Nome</span>
+                <input type="text" name="nome" maxlength="80" required>
+            </label>
+
+            <label class="campo">
+                <span>Espécie</span>
+                <select name="especie" required>
+                    <option value="">Selecione</option>
+                    <option>Cachorro</option>
+                    <option>Gato</option>
+                    <option>Ave</option>
+                    <option>Roedor</option>
+                    <option>Réptil</option>
+                    <option>Outro</option>
+                </select>
+            </label>
+
+            <label class="campo">
+                <span>Raça (opcional)</span>
+                <input type="text" name="raca" maxlength="60">
+            </label>
+
+            <label class="campo">
+                <span>Sexo (opcional)</span>
+                <select name="sexo">
+                    <option value="">Não informado</option>
+                    <option value="M">Macho</option>
+                    <option value="F">Fêmea</option>
+                </select>
+            </label>
+
+            <label class="campo">
+                <span>Nascimento (opcional)</span>
+                <input type="date" name="data_nascimento">
+            </label>
+
+            <label class="campo">
+                <span>Peso em kg (opcional)</span>
+                <input type="number" name="peso_kg" min="0.01" max="999.99" step="0.01" inputmode="decimal">
+            </label>
+
+            <label class="campo campo--largo" id="grupo-status" hidden>
+                <span>Situação</span>
+                <select name="status">
+                    <option value="ativo">Ativo</option>
+                    <option value="inativo">Inativo</option>
+                    <option value="falecido">Falecido</option>
+                </select>
+            </label>
+
+            <p class="aviso campo--largo" id="aviso-janela" role="alert" hidden></p>
+
+            <div class="formulario__botoes">
+                <button type="button" class="botao botao--secundario" id="botao-cancelar">Cancelar</button>
+                <button type="submit" class="botao botao--primario">Salvar</button>
+            </div>
+        </form>
+    </dialog>
+</body>
+
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu perfil | Clínica Vet</title>
+    <meta name="theme-color" content="#2f5d9e">
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@700&display=swap">
+    <link rel="stylesheet" href="css/estilo.css">
+    <script type="module" src="js/perfil.js"></script>
+</head>
+
+<body data-secao="tutores" data-aguardando>
+    <div class="pagina">
+        <header class="topo">
+            <a class="marca" href="tutores.html">Clínica Vet</a>
+            <div class="usuario" id="area-usuario" hidden>
+                <span class="usuario__nome" id="nome-usuario"></span>
+                <a class="usuario__link" href="perfil.html" aria-current="page">Meu perfil</a>
+                <button type="button" class="botao botao--secundario botao--pequeno" id="botao-sair">Sair</button>
+            </div>
+        </header>
+
+        <nav class="abas" id="abas" aria-label="Seções do sistema">
+            <a class="aba aba--tutores" href="tutores.html">Tutores</a>
+            <a class="aba aba--animais" href="animais.html">Animais</a>
+            <a class="aba aba--consultas" href="consultas.html">Consultas</a>
+        </nav>
+
+        <main class="pasta">
+            <h1 id="titulo-perfil">Meu perfil</h1>
+            <p class="descricao" id="descricao-perfil">Seus dados na equipe da clínica. Veterinários aparecem como responsáveis nas consultas.</p>
+
+            <form class="formulario formulario--pagina" id="form-perfil" novalidate>
+                <label class="campo campo--largo">
+                    <span>Conta Google</span>
+                    <input type="email" name="email" disabled>
+                </label>
+
+                <label class="campo campo--largo">
+                    <span>Nome</span>
+                    <input type="text" name="nome" maxlength="120" required>
+                </label>
+
+                <label class="campo">
+                    <span>Função</span>
+                    <select name="funcao" required>
+                        <option value="">Selecione</option>
+                        <option value="veterinario">Veterinário(a)</option>
+                        <option value="recepcao">Recepção</option>
+                    </select>
+                </label>
+
+                <label class="campo" id="grupo-crmv" hidden>
+                    <span>CRMV</span>
+                    <input type="text" name="crmv" maxlength="20" placeholder="MG 12345">
+                </label>
+
+                <p class="aviso campo--largo" id="aviso" role="status" hidden></p>
+
+                <div class="formulario__botoes">
+                    <button type="submit" class="botao botao--primario">Salvar perfil</button>
+                </div>
+            </form>
+        </main>
+    </div>
+</body>
+
+</html>

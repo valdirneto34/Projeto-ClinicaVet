@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consultas | Clínica Vet</title>
+    <meta name="theme-color" content="#2f5d9e">
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@700&display=swap">
+    <link rel="stylesheet" href="css/estilo.css">
+    <script type="module" src="js/consultas.js"></script>
+</head>
+
+<body data-secao="consultas" data-aguardando>
+    <div class="pagina">
+        <header class="topo">
+            <a class="marca" href="tutores.html">Clínica Vet</a>
+            <div class="usuario" id="area-usuario" hidden>
+                <span class="usuario__nome" id="nome-usuario"></span>
+                <a class="usuario__link" href="perfil.html">Meu perfil</a>
+                <button type="button" class="botao botao--secundario botao--pequeno" id="botao-sair">Sair</button>
+            </div>
+        </header>
+
+        <nav class="abas" aria-label="Seções do sistema">
+            <a class="aba aba--tutores" href="tutores.html">Tutores</a>
+            <a class="aba aba--animais" href="animais.html">Animais</a>
+            <a class="aba aba--consultas" href="consultas.html" aria-current="page">Consultas</a>
+        </nav>
+
+        <main class="pasta">
+            <div class="pasta__cabecalho">
+                <div>
+                    <h1>Consultas</h1>
+                    <p class="descricao">Atendimentos agendados e o histórico de cada animal.</p>
+                </div>
+                <button type="button" class="botao botao--primario" id="botao-novo">Registrar consulta</button>
+            </div>
+
+            <form class="filtros" id="form-filtros" role="search">
+                <label class="campo campo--busca">
+                    <span>Buscar</span>
+                    <input type="search" id="busca" placeholder="Animal, tutor ou motivo" autocomplete="off">
+                </label>
+                <label class="campo">
+                    <span>Situação</span>
+                    <select id="filtro-status">
+                        <option value="">Todas</option>
+                        <option value="agendada">Agendadas</option>
+                        <option value="realizada">Realizadas</option>
+                        <option value="cancelada">Canceladas</option>
+                    </select>
+                </label>
+                <label class="campo">
+                    <span>De</span>
+                    <input type="date" id="filtro-inicio">
+                </label>
+                <label class="campo">
+                    <span>Até</span>
+                    <input type="date" id="filtro-fim">
+                </label>
+            </form>
+
+            <p class="filtro-ativo" id="filtro-animal" hidden>
+                <span>Histórico de <strong id="nome-animal-filtro"></strong>, de <span id="tutor-animal-filtro"></span></span>
+                <a href="consultas.html">Ver todas as consultas</a>
+            </p>
+
+            <p class="aviso" id="aviso" role="status" hidden></p>
+
+            <div class="tabela-rolagem">
+                <table class="tabela">
+                    <thead>
+                        <tr>
+                            <th scope="col">Data</th>
+                            <th scope="col">Animal e tutor</th>
+                            <th scope="col">Motivo</th>
+                            <th scope="col">Veterinário</th>
+                            <th scope="col">Situação</th>
+                            <th scope="col"><span class="sr-only">Ações</span></th>
+                        </tr>
+                    </thead>
+                    <tbody id="lista-consultas"></tbody>
+                </table>
+            </div>
+
+            <p class="vazio" id="vazio" hidden>Nenhuma consulta encontrada. Confira os filtros ou registre uma nova consulta.</p>
+        </main>
+    </div>
+
+    <template id="modelo-linha">
+        <tr>
+            <td>
+                <span class="destaque" data-campo="data"></span>
+                <span class="secundario" data-campo="hora"></span>
+            </td>
+            <td>
+                <span class="destaque" data-campo="animal"></span>
+                <span class="secundario" data-campo="tutor"></span>
+            </td>
+            <td class="quebra" data-campo="motivo"></td>
+            <td class="quebra quebra--curta" data-campo="veterinario"></td>
+            <td><span class="situacao situacao--coluna" data-campo="situacao"></span></td>
+            <td class="acoes">
+                <button type="button" class="botao botao--texto" data-acao="editar">Editar</button>
+                <button type="button" class="botao botao--texto botao--perigo" data-acao="excluir">Excluir</button>
+            </td>
+        </tr>
+    </template>
+
+    <dialog class="janela" id="janela-consulta" aria-labelledby="titulo-janela">
+        <form class="formulario" id="form-consulta" novalidate>
+            <h2 id="titulo-janela">Registrar consulta</h2>
+
+            <label class="campo campo--largo">
+                <span>Animal</span>
+                <select name="animal_id" required></select>
+            </label>
+
+            <label class="campo">
+                <span>Data</span>
+                <input type="date" name="data" required>
+            </label>
+
+            <label class="campo">
+                <span>Hora</span>
+                <input type="time" name="hora" required>
+            </label>
+
+            <label class="campo">
+                <span>Situação</span>
+                <select name="status" required>
+                    <option value="agendada">Agendada</option>
+                    <option value="realizada">Realizada</option>
+                    <option value="cancelada">Cancelada</option>
+                </select>
+            </label>
+
+            <label class="campo">
+                <span>Veterinário (opcional)</span>
+                <select name="vet_uid"></select>
+            </label>
+
+            <label class="campo campo--largo">
+                <span>Motivo</span>
+                <input type="text" name="motivo" maxlength="200" required>
+            </label>
+
+            <label class="campo campo--largo">
+                <span>Diagnóstico (opcional)</span>
+                <textarea name="diagnostico" maxlength="5000"></textarea>
+            </label>
+
+            <label class="campo campo--largo">
+                <span>Tratamento (opcional)</span>
+                <textarea name="tratamento" maxlength="5000"></textarea>
+            </label>
+
+            <p class="aviso campo--largo" id="aviso-janela" role="alert" hidden></p>
+
+            <div class="formulario__botoes">
+                <button type="button" class="botao botao--secundario" id="botao-cancelar">Cancelar</button>
+                <button type="submit" class="botao botao--primario">Salvar</button>
+            </div>
+        </form>
+    </dialog>
+</body>
+
+</html>

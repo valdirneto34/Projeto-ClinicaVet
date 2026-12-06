@@ -1,0 +1,12 @@
+<IfModule mod_expires.c>
+    <FilesMatch "\.(html|js|css)$">
+        ExpiresActive Off
+    </FilesMatch>
+</IfModule>
+
+<IfModule mod_headers.c>
+    <FilesMatch "\.(html|js|css)$">
+        Header set Cache-Control "no-cache"
+        Header unset Expires
+    </FilesMatch>
+</IfModule>
